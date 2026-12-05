@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jesse William | Cliente novo todo mês</title>
+<meta name="description" content="Tráfego pago, atendimento que fecha e página de alta conversão para negócios locais e prestadores de serviço.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212; --text:#34373C; --muted:#62666E; --line:#E7E4DD; --soft:#F7F5F0;
+    --verde:#12A150; --verde-d:#0D8742; --verde-soft:#E7F6EC;
+    --am:#FFD84D; --am-soft:#FFF6CC; --ve:#D93025; --ve-soft:#FDECEA;
+    --head:'Archivo',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.62;overflow-x:clip;padding-bottom:88px;-webkit-font-smoothing:antialiased}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:860px}
+  section{padding:84px 0}
+  h1,h2,h3{font-family:var(--head);color:var(--ink);letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+  h2{font-size:clamp(32px,4.6vw,50px);font-weight:900;margin-bottom:16px}
+  mark{background:linear-gradient(transparent 58%,var(--am) 58%);color:inherit;padding:0 .06em}
+  .red{color:var(--ve)} .grn{color:var(--verde)}
+  .tag{display:inline-block;font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:4px;margin-bottom:18px;background:var(--ink);color:#fff}
+  .tag.r{background:var(--ve)}
+  .tag.y{background:var(--am);color:var(--ink)}
+  p strong{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--verde);color:#fff;font-family:var(--head);font-weight:800;font-size:19px;padding:18px 30px;border:0;border-radius:10px;cursor:pointer;text-decoration:none;min-height:60px;box-shadow:0 6px 0 var(--verde-d),0 12px 24px rgba(18,161,80,.25);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--verde-d),0 16px 28px rgba(18,161,80,.3)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--verde-d)}
+  .btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+  .btn svg{width:22px;height:22px;flex:none}
+  .sub-cta{font-size:14px;color:var(--muted);margin-top:16px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--verde);z-index:99}
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- FITA NO TOPO -->
+<style>
+  .ribbon{background:var(--verde);color:#fff;text-align:center;padding:10px 16px;font-size:15px;font-weight:600}
+  .ribbon button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;min-height:30px}
+  .ribbon b{font-family:var(--head);font-weight:800}
+  .ribbon span.go{background:#fff;color:var(--verde-d);font-family:var(--head);font-weight:800;font-size:13px;border-radius:99px;padding:4px 12px}
+</style>
+<div class="ribbon"><button class="js-open" type="button"><b>Você sabe quanto custa um cliente novo pro seu negócio?</b> Descubra em 1 minuto <span class="go">Descobrir →</span></button></div>
+
+<!-- HERO -->
+<style>
+  .hero{padding:56px 0 76px;background:linear-gradient(#fff,#fff 60%,var(--soft))}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+  .for{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:20px}
+  .for i{width:9px;height:9px;border-radius:50%;background:var(--verde)}
+  .hero h1{font-size:clamp(40px,5.6vw,70px);font-weight:900}
+  .hero h1 .l2{display:block;margin-top:.08em}
+  #rot{color:var(--ve);display:inline-block;border-bottom:.08em solid var(--ve);line-height:1}
+  #rot::after{content:'';display:inline-block;width:.06em;height:.78em;background:var(--ve);margin-left:3px;animation:blink .8s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero .lead{font-size:clamp(18px,1.9vw,21px);margin:24px 0 32px;max-width:560px}
+  .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;max-width:600px}
+  .pf{border-left:4px solid var(--am);padding:4px 0 4px 14px}
+  .pf b{display:block;white-space:nowrap;font-family:var(--head);font-weight:900;font-size:clamp(21px,2.3vw,27px);color:var(--ink);line-height:1.05;letter-spacing:-.02em}
+  .pf span{font-size:14px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+
+  .visual{position:relative;display:flex;justify-content:center}
+  .phone{width:340px;max-width:100%;border-radius:38px;background:#111;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.22),0 0 0 1px #000}
+  .wa-top{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;padding:14px 14px 12px;border-radius:30px 30px 0 0}
+  .wa-av{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .wa-top b{display:block;font-size:15px;line-height:1.2}
+  .wa-top span{font-size:12px;opacity:.85}
+  .wa-body{background:#ECE5DD;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;padding:12px 10px;min-height:430px;display:flex;flex-direction:column;gap:7px}
+  .wa-tag{align-self:center;background:#FFF3C4;color:#6B5B1E;font-size:11px;font-weight:600;border-radius:6px;padding:3px 9px;margin-bottom:2px}
+  .m{max-width:84%;border-radius:10px;padding:7px 9px 5px;font-size:13.5px;line-height:1.4;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.08);position:relative}
+  .m.out{align-self:flex-end;background:#DCF8C6;border-top-right-radius:2px}
+  .m.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+  .m i{display:block;text-align:right;font-style:normal;font-size:10.5px;color:#7A8288;margin-top:2px}
+  .m i s{text-decoration:none;color:#34B7F1;margin-left:2px}
+  .audio{display:grid;grid-template-columns:36px 18px 1fr;align-items:center;gap:8px;width:84%}
+  .audio img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+  .play{width:0;height:0;border-left:13px solid #7A8288;border-top:8px solid transparent;border-bottom:8px solid transparent}
+  .wave{width:100%;height:24px;fill:#9BA3A8}
+  .audio i{grid-column:1/-1;margin-top:-2px}
+  .m.wbill{width:86%}
+  .wbill p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:3px 0}
+  .wbill p span{white-space:nowrap}
+  .wbill p b{margin-left:auto}
+  .wbill .ct{font-weight:700}
+  .wbill .sm{font-size:12px;color:#5B6168;padding-top:0}
+  .wbill b{white-space:nowrap;font-family:var(--head);font-weight:900}
+  .wbill b.r{color:var(--ve)} .wbill b.g{color:var(--verde-d);font-size:16px}
+  .typing{display:flex;gap:4px;padding:10px 12px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:#9BA3A8;animation:dot 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .wa-in{display:flex;align-items:center;gap:8px;background:#F0F0F0;padding:9px 10px;border-radius:0 0 30px 30px}
+  .wa-in span{flex:1;background:#fff;border-radius:99px;padding:9px 14px;font-size:13px;color:#8A9095}
+  .wa-in i{width:38px;height:38px;border-radius:50%;background:#128C7E}
+  .js .m{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+  .js .m.show{opacity:1;transform:none}
+  .chip{position:absolute;right:-18px;top:-18px;z-index:3;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 12px 26px rgba(0,0,0,.2);animation:up .6s 1s both;text-align:right}
+  .chip small{display:block;font-size:11px;color:rgba(255,255,255,.65);font-weight:600}
+  .chip b{font-family:var(--head);font-weight:900;font-size:19px}
+  .chip b span{color:var(--am)}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (max-width:880px){
+    .hero{padding:32px 0 56px}.hero .wrap{grid-template-columns:1fr;gap:28px}
+    .hero .btn{width:100%}
+    .phone{width:310px}.wa-body{min-height:400px}.chip{right:-4px;top:-16px;padding:8px 12px}.chip b{font-size:16px}
+  }
+  @media (max-width:560px){.proof{grid-template-columns:1fr;gap:14px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="for"><i></i>Mais clientes pedindo orçamento no seu WhatsApp</p>
+      <h1>Cliente novo todo mês. <span class="l2">Sem depender de <span id="rot">indicação</span>.</span></h1>
+      <p class="lead">Eu coloco cliente novo chamando no WhatsApp do seu negócio, com tráfego pago, atendimento que fecha e página que converte. Você me diz quantos clientes quer por mês e eu te mostro <mark><strong>quanto custa cada um, antes de você gastar R$ 1.</strong></mark></p>
+      <button class="btn js-open" type="button">Quero trazer mais clientes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="sub-cta">Descubra quanto investir em tráfego pago, quanto vai pagar por cada cliente e quanto isso vira de faturamento pro seu negócio.</p>
+      <div class="proof">
+        <div class="pf reveal"><b class="count" data-to="5" data-pre="+R$ " data-suf=" mi">+R$ 5 mi</b><span>em vendas geradas para clientes</span></div>
+        <div class="pf reveal"><b class="count" data-to="250" data-pre="+R$ " data-suf=" mil">+R$ 250 mil</b><span>investidos em anúncios</span></div>
+        <div class="pf reveal"><b class="count" data-to="20" data-suf="x">20x</b><span>retorno médio: R$&nbsp;20 em vendas pra cada R$&nbsp;1 em anúncio</span></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="phone" aria-label="Exemplo de conversa no WhatsApp">
+        <div class="wa-top">
+          <img class="wa-av" src="data:image/webp;base64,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" alt="">
+          <div><b>Jesse William</b><span id="waStatus">online</span></div>
+        </div>
+        <div class="wa-body">
+          <p class="wa-tag">Exemplo de conversa</p>
+          <div class="m out"><p>Oi, Jesse! Vi seu anúncio. Tenho uma oficina, serviço médio de R$ 1.500. Quanto custa pra ter 10 clientes novos por mês?</p><i>21:04 <s>✓✓</s></i></div>
+          <div class="m in audio"><img src="data:image/webp;base64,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" alt=""><span class="play" aria-hidden="true"></span><svg class="wave" viewBox="0 0 120 24" aria-hidden="true"><rect x="0" y="9.0" width="3" height="6" rx="1.5"/><rect x="6" y="7.0" width="3" height="10" rx="1.5"/><rect x="12" y="4.0" width="3" height="16" rx="1.5"/><rect x="18" y="8.0" width="3" height="8" rx="1.5"/><rect x="24" y="2.0" width="3" height="20" rx="1.5"/><rect x="30" y="6.0" width="3" height="12" rx="1.5"/><rect x="36" y="9.0" width="3" height="6" rx="1.5"/><rect x="42" y="5.0" width="3" height="14" rx="1.5"/><rect x="48" y="1.0" width="3" height="22" rx="1.5"/><rect x="54" y="7.0" width="3" height="10" rx="1.5"/><rect x="60" y="4.0" width="3" height="16" rx="1.5"/><rect x="66" y="8.0" width="3" height="8" rx="1.5"/><rect x="72" y="3.0" width="3" height="18" rx="1.5"/><rect x="78" y="6.0" width="3" height="12" rx="1.5"/><rect x="84" y="9.0" width="3" height="6" rx="1.5"/><rect x="90" y="7.0" width="3" height="10" rx="1.5"/><rect x="96" y="5.0" width="3" height="14" rx="1.5"/><rect x="102" y="8.0" width="3" height="8" rx="1.5"/><rect x="108" y="6.0" width="3" height="12" rx="1.5"/><rect x="114" y="9.0" width="3" height="6" rx="1.5"/></svg><i>0:38 · 21:05</i></div>
+          <div class="m in wbill"><p class="ct">Fiz a sua conta:</p>
+            <p><span>100 conversas × R$ 9</span><b class="r">R$ 900/mês</b></p>
+            <p class="sm">Isso dá R$ 30 por dia</p>
+            <p><span>10 clientes × R$ 1.500</span><b class="g">R$ 15.000</b></p>
+            <i>21:05</i></div>
+          <div class="m out"><p>Só R$ 30 por dia? Bora conversar.</p><i>21:06 <s>✓✓</s></i></div>
+          <div class="m in typing" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="wa-in" aria-hidden="true"><span>Mensagem</span><i></i></div>
+      </div>
+      <div class="chip" aria-hidden="true"><small>Cada R$ 1 no anúncio</small><b>volta <span>+R$ 16</span></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA PRETA -->
+<style>
+  .band{background:var(--ink);color:#fff;padding:60px 0}
+  .band p.big{font-family:var(--head);font-weight:900;font-size:clamp(28px,4.4vw,48px);line-height:1.1;letter-spacing:-.02em;color:#fff}
+  .band .r{color:#FF6B5E}
+  .band .y{color:var(--am)}
+  .band small{display:block;font-size:18px;color:rgba(255,255,255,.72);margin-top:18px;max-width:680px}
+</style>
+<div class="band">
+  <div class="wrap narrow reveal">
+    <p class="big">Seguidor <span class="r">não paga boleto.</span> Indicação <span class="r">não tem dia pra chegar.</span> <span class="y">Anúncio bem feito tem.</span></p>
+    <small>O anúncio vai até quem já está procurando o seu serviço, na sua cidade, na hora em que essa pessoa precisa.</small>
+  </div>
+</div>
+
+<!-- CONTA -->
+<style>
+  .conta{background:var(--soft)}
+  .conta .intro{font-size:19px;max-width:660px}
+  .ex{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+  .ex-head{background:var(--ink);color:#fff;font-family:var(--head);font-weight:800;font-size:clamp(18px,2.4vw,22px);padding:18px 26px;line-height:1.25}
+  .ex-head span{color:var(--am)}
+  .steps{padding:4px 26px}
+  .st{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .st:last-child{border-bottom:0}
+  .n{width:46px;height:46px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:21px}
+  .st h3{font-size:20px;font-weight:800;margin-bottom:2px;letter-spacing:-.01em}
+  .st p{font-size:15px;color:var(--muted)}
+  .v{font-family:var(--head);font-weight:900;font-size:clamp(26px,3.4vw,34px);color:var(--ink);white-space:nowrap;text-align:right;line-height:1;letter-spacing:-.02em}
+  .v small{display:block;font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0;margin-top:5px}
+  .v.cost{color:var(--ve)}
+  .res{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:24px}
+  .bx{border-radius:14px;padding:22px;text-align:center}
+  .bx small{display:block;font-weight:700;font-size:14px}
+  .bx b{display:block;font-family:var(--head);font-weight:900;font-size:clamp(40px,6vw,58px);line-height:1;margin-top:6px;letter-spacing:-.03em}
+  .bx.in{background:var(--ve-soft);border:1px solid #F5C6C1}.bx.in small,.bx.in b{color:var(--ve)}
+  .bx.out{background:var(--verde-soft);border:1px solid #BEE6CC}.bx.out small,.bx.out b{color:var(--verde-d)}
+  .arr{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+  .arr svg{width:22px;height:22px}
+  .ratio{text-align:center;margin-top:18px;font-size:19px;color:var(--ink)}
+  .ratio b{font-family:var(--head);font-weight:900}
+  .secret{margin-top:48px;background:var(--am-soft);border:2px solid var(--ink);border-radius:16px;padding:32px 30px 28px;position:relative}
+  .secret .tag{position:absolute;top:-15px;left:26px;margin:0}
+  .secret h3{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin:6px 0 12px}
+  .secret p{margin-bottom:12px}
+  .secret p.fine{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:-6px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .cmp div{border-radius:12px;padding:18px;text-align:center}
+  .cmp .a{background:#fff;border:1px solid var(--line)}
+  .cmp .b{background:var(--verde);color:#fff}
+  .cmp small{display:block;font-weight:700;font-size:14px}
+  .cmp b{display:block;font-family:var(--head);font-weight:900;font-size:clamp(32px,4.4vw,44px);line-height:1.05;margin-top:4px;letter-spacing:-.02em}
+  .cmp span{font-size:15px;font-weight:600}
+  .cmp .a small,.cmp .a span{color:var(--muted)}.cmp .a b{color:var(--ink)}
+  .cmp-note{text-align:center;margin-top:18px;font-family:var(--head);font-weight:900;font-size:clamp(20px,2.6vw,25px);color:var(--ink);letter-spacing:-.01em}
+  .after{text-align:center;margin-top:46px}
+  .after>p:first-child{font-size:20px;color:var(--ink);margin-bottom:24px}
+  @media (max-width:640px){
+    .ex-head,.steps{padding-left:18px;padding-right:18px}
+    .st{grid-template-columns:40px minmax(0,1fr);gap:14px}.n{width:40px;height:40px;font-size:18px}
+    .st .v{grid-column:2;text-align:left}.v small{display:inline;margin-left:8px}
+    .res{grid-template-columns:1fr}.arr{margin:0 auto;transform:rotate(90deg)}
+    .secret{padding:30px 18px 24px}.cmp{grid-template-columns:1fr}
+    .after .btn{width:100%}
+  }
+</style>
+<section class="conta" id="conta">
+  <div class="wrap narrow">
+    <span class="tag r">Conta de padaria</span>
+    <h2>Quanto custa um cliente novo?</h2>
+    <p class="intro">Esquece termo técnico. Tráfego pago é <mark><strong>matemática simples</strong></mark>: quanto custa cada conversa, quantas viram cliente e quanto isso coloca no seu caixa.</p>
+
+    <div class="ex reveal">
+      <div class="ex-head">Exemplo: seu serviço custa <span>R$ 1.500</span> e você quer <span>10 clientes novos</span> por mês</div>
+      <div class="steps">
+        <div class="st"><div class="n">1</div><div><h3>Cada conversa no WhatsApp custa</h3><p>O que você paga no anúncio por cada pessoa que te chama.</p></div><div class="v cost">R$ 9</div></div>
+        <div class="st"><div class="n">2</div><div><h3>De cada 10 conversas, 1 fecha</h3><p>Pra ter 10 clientes, você precisa de 100 pessoas chamando.</p></div><div class="v">100<small>conversas</small></div></div>
+        <div class="st"><div class="n">3</div><div><h3>100 conversas × R$ 9</h3><p>É o que vai pro anúncio no mês inteiro.</p></div><div class="v cost">R$ 900<small>R$ 30 por dia</small></div></div>
+      </div>
+    </div>
+
+    <div class="res reveal">
+      <div class="bx in"><small>Você coloca no anúncio</small><b>R$ 900</b></div>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="bx out"><small>Entra em clientes novos</small><b>R$ 15.000</b></div>
+    </div>
+    <p class="ratio reveal">Cada <b>R$ 1</b> no anúncio volta mais de <mark><b>R$ 16</b></mark> em venda.</p>
+
+    <div class="secret reveal">
+      <span class="tag">O detalhe que quase ninguém te conta</span>
+      <h3>Os R$ 9 são <mark>a média</mark> com que eu trabalho.</h3>
+      <p>Com a campanha otimizada toda semana, <strong>o custo de cada conversa cai</strong> e pode chegar a <strong style="white-space:nowrap">R$ 5 a R$ 7.*</strong></p>
+      <p class="fine">*Cada nicho tem o seu custo por conversa, com um mínimo e um máximo: oficina é diferente de clínica, que é diferente de construção. A faixa do seu negócio eu te passo na conversa.</p>
+      <p>Olha o que isso faz com os mesmos 10 clientes:</p>
+      <div class="cmp">
+        <div class="a"><small>Conversa a R$ 9</small><b>R$ 900</b><span>por mês · R$ 30/dia</span></div>
+        <div class="b"><small>Conversa a R$ 6</small><b>R$ 600</b><span>por mês · R$ 20/dia</span></div>
+      </div>
+      <p class="cmp-note">Mesmos clientes. <span class="grn">R$ 300 a menos todo mês.</span> É isso que otimização faz.</p>
+    </div>
+
+    <div class="after">
+      <p>Agora veja os números do <strong>seu</strong> negócio: quanto investir e quanto volta.</p>
+      <button class="btn js-open" type="button">Calcular o meu investimento</button>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ LEVA -->
+<style>
+  .leva .intro{font-size:19px;max-width:640px}
+  .pil{display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;padding:30px 0;border-bottom:1px solid var(--line)}
+  .pil:last-child{border-bottom:0}
+  .pil .n{width:56px;height:56px;font-size:26px;background:var(--verde)}
+  .pil small{font-family:var(--head);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--verde-d);font-size:14px}
+  .pil h3{font-size:clamp(24px,3vw,30px);font-weight:900;margin:2px 0 8px}
+  .or{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin-top:16px}
+  .or b{display:block;font-family:var(--head);font-weight:800;color:var(--ink);font-size:17px;margin-bottom:2px}
+  .or span{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-weight:500;color:var(--text);font-size:15px;line-height:1.45}
+  .or i{align-self:center;font-style:normal;font-family:var(--head);font-weight:900;font-size:16px;background:var(--am);color:var(--ink);border-radius:6px;padding:4px 10px}
+  @media (max-width:640px){.pil{grid-template-columns:44px minmax(0,1fr);gap:14px}.pil .n{width:44px;height:44px;font-size:20px}.or{grid-template-columns:1fr}.or i{justify-self:center}}
+</style>
+<section class="leva">
+  <div class="wrap narrow">
+    <span class="tag">O que eu entrego pra você</span>
+    <h2>Não é só anúncio. É o caminho inteiro: do clique até o <mark>cliente pagando.</mark></h2>
+
+    <div class="pil reveal"><div class="n">1</div><div><small>Atrair</small><h3>Tráfego pago que gera demanda</h3><p>Estratégia completa no Meta e no Google, falando com quem <strong>já procura o seu serviço</strong> na sua cidade. Não é curtida. É gente pedindo orçamento.</p></div></div>
+    <div class="pil reveal"><div class="n">2</div><div><small>Converter</small><h3>Atendimento que fecha</h3><p>Conversa que não vira venda é <strong class="red">dinheiro jogado fora.</strong> Você escolhe como converter:</p>
+      <div class="or"><span><b>Script de atendimento</b> que quebra objeções e fecha o máximo de clientes</span><i>OU</i><span><b>Agente de IA no seu WhatsApp</b> que atende na hora, 24h, filtra quem quer comprar e já agenda o cliente</span></div></div></div>
+    <div class="pil reveal"><div class="n">3</div><div><small>Página</small><h3>Landing page de alta conversão</h3><p>Uma página feita pro seu negócio, que mostra o que você faz e <strong>leva o cliente direto pro seu WhatsApp</strong>, pronto pra pedir orçamento.</p></div></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<style>
+  .final{padding:20px 0 90px}
+  .final .box{background:var(--ink);border-radius:22px;padding:clamp(38px,6vw,64px) 26px;text-align:center}
+  .final h2{color:#fff}
+  .final h2 span{color:var(--am)}
+  .final p.t{font-size:19px;color:rgba(255,255,255,.75);max-width:600px;margin:0 auto 30px}
+  .final .sub-cta{color:rgba(255,255,255,.55)}
+  @media (max-width:640px){.final .btn{width:100%}}
+</style>
+<section class="final">
+  <div class="wrap narrow">
+    <div class="box reveal">
+      <h2>Quanto custa o seu <span>próximo cliente?</span></h2>
+      <p class="t">Responda 3 perguntas e veja na hora quanto investir em tráfego pago e quanto volta em vendas. Sem proposta empurrada.</p>
+      <button class="btn js-open" type="button">Quero trazer mais clientes</button>
+      <p class="sub-cta">Leva menos de 1 minuto</p>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);text-align:center;padding:26px 20px 32px;font-size:13px;color:var(--muted)">
+  <b style="color:var(--ink)">Jesse William</b> · CNPJ 66.723.910/0001-00
+</footer>
+
+<!-- BARRA FIXA -->
+<style>
+  .bar{transform:translateY(110%);transition:transform .3s ease;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.07)}
+  .bar .wrap{display:flex;align-items:center;justify-content:center;gap:18px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .bar p{font-family:var(--head);font-weight:800;font-size:18px;color:var(--ink)}
+  .bar .btn{width:100%;max-width:560px;font-size:17px;padding:12px 22px;min-height:52px;box-shadow:0 4px 0 var(--verde-d)}
+  .bar.show{transform:none}
+  @media (max-width:700px){.bar p{display:none}.bar .btn{width:100%;font-size:16px;padding:12px 14px}}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <button class="btn js-open" type="button">Quero trazer mais clientes pro meu negócio</button>
+  </div>
+</div>
+
+<!-- POP-UP -->
+<style>
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(18,18,18,.6)}
+  .modal.on{display:flex}
+  .panel{position:relative;width:100%;max-width:500px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;border-radius:18px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:up .25s both}
+  .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+  .prog{display:flex;gap:6px;margin:0 52px 22px 0}
+  .prog i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+  .prog i.on{background:var(--verde)}
+  .step{display:none}.step.on{display:block}
+  .step h3{font-size:28px;font-weight:900;margin-bottom:6px}
+  .step .s{color:var(--muted);margin-bottom:16px;font-size:16px}
+  .f{display:block;font-weight:600;color:var(--ink);font-size:15px;margin:14px 0 8px}
+  .in{width:100%;font:16px 'Inter',sans-serif;padding:15px 16px;border-radius:10px;border:1px solid #CFCBC2;color:var(--ink)}
+  .in:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 4px rgba(18,161,80,.15)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips button{font:600 15px 'Inter',sans-serif;padding:10px 16px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .err{color:var(--ve);font-size:14px;min-height:20px;margin-top:8px}
+  .nav{display:flex;gap:10px;margin-top:18px}
+  .nav .btn{flex:1;box-shadow:0 4px 0 var(--verde-d)}
+  .back{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:0 18px;font:600 15px 'Inter',sans-serif;cursor:pointer;min-height:60px}
+  .rs{background:var(--soft);border-radius:12px;padding:16px 18px}
+  .rl{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+  .rl b{font-family:var(--head);font-weight:900;font-size:21px;color:var(--ink);white-space:nowrap}
+  .rl.d b{color:var(--ve)}
+  .tot{font-family:var(--head);font-weight:900;font-size:44px;color:var(--verde-d);line-height:1;margin-top:14px;letter-spacing:-.02em}
+  .rs small{color:var(--muted);font-size:13px}
+  .rs .tot{margin-top:0}
+  .totl{display:block;font-size:14px!important;color:var(--muted);margin-bottom:8px}
+  .rl b em{display:block;text-align:right;margin-top:2px;font-style:normal;font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);font-weight:600}
+  .rl.k{border-bottom:0}.rl.k b{color:var(--verde-d)}
+  .opt{margin-top:12px;background:var(--verde);color:#fff;border-radius:12px;padding:16px 18px}
+  .opt p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.92)}
+  .opt strong{color:#fff}
+  .opt-t{font-family:var(--head);font-weight:900;font-size:17px!important;color:#fff!important;margin-bottom:4px}
+  .opt-r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:600}
+  .opt-r b{font-family:var(--head);font-weight:900;font-size:26px;color:var(--am);white-space:nowrap}
+  .est{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+  .wa{background:#25D366;box-shadow:0 4px 0 #1A9E4C!important}
+  @media (max-width:560px){.panel{padding:24px 18px}.step h3{font-size:24px}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="panel">
+    <button class="x" type="button" aria-label="Fechar">×</button>
+    <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="step on" data-s="1">
+      <h3 id="mT">Quanto investir e <mark>quanto volta</mark></h3>
+      <p class="s">3 perguntas rápidas. Menos de 1 minuto.</p>
+      <label class="f" for="mName">Seu nome</label>
+      <input class="in" id="mName" autocomplete="given-name" placeholder="Ex.: Carlos">
+      <label class="f" for="mServ">O que você vende?</label>
+      <input class="in" id="mServ" placeholder="Ex.: troca de câmbio, implante, projeto elétrico">
+      <p class="err" data-e="1"></p>
+      <div class="nav"><button class="btn js-next" type="button">Continuar</button></div>
+    </div>
+
+    <div class="step" data-s="2">
+      <h3>Quanto custa, em média?</h3>
+      <p class="s">O valor que um cliente paga pra você.</p>
+      <label class="f" for="mTicket">Ticket médio (R$)</label>
+      <input class="in" id="mTicket" inputmode="numeric" placeholder="Ex.: 1500">
+      <div class="chips" data-for="mTicket"><button type="button" data-v="500">R$ 500</button><button type="button" data-v="1000">R$ 1.000</button><button type="button" data-v="1500">R$ 1.500</button><button type="button" data-v="3000">R$ 3.000</button><button type="button" data-v="5000">R$ 5.000+</button></div>
+      <p class="err" data-e="2"></p>
+      <div class="nav"><button class="back js-back" type="button">Voltar</button><button class="btn js-next" type="button">Continuar</button></div>
+    </div>
+
+    <div class="step" data-s="3">
+      <h3>Quantos clientes por mês?</h3>
+      <p class="s">Quantos clientes novos fariam diferença de verdade.</p>
+      <label class="f" for="mClients">Clientes novos por mês</label>
+      <input class="in" id="mClients" inputmode="numeric" placeholder="Ex.: 10">
+      <div class="chips" data-for="mClients"><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="50">50</button></div>
+      <p class="err" data-e="3"></p>
+      <div class="nav"><button class="back js-back" type="button">Voltar</button><button class="btn js-next" type="button">Ver minha conta</button></div>
+    </div>
+
+    <div class="step" data-s="4">
+      <h3 id="mHi">Sua conta</h3>
+      <p class="s">Fechando 1 de cada 10 conversas, com a conversa a R$ 9:</p>
+      <div class="rs">
+        <div class="tot" id="mRev"></div>
+        <small class="totl">em clientes novos por mês</small>
+        <div class="rl"><span>Conversas que você precisa</span><b id="mConv"></b></div>
+        <div class="rl d"><span>Investimento no anúncio</span><b><span id="mInv"></span> <em id="mDay"></em></b></div>
+        <div class="rl k"><span>Cada cliente novo te custa</span><b id="mCpa"></b></div>
+      </div>
+      <div class="opt">
+        <p class="opt-t">Com a campanha otimizada</p>
+        <p>A conversa pode cair pra uns R$ 6. Aí <strong>cada cliente passa a custar <span id="oCpa"></span></strong>, o investimento cai pra <strong id="oInv"></strong> e <strong>o seu lucro aumenta.</strong></p>
+        <div class="opt-r"><span>Cada R$ 1 no anúncio volta</span><b id="oRatio"></b></div>
+      </div>
+      <p class="est">Estimativa pra você entender a lógica. A conta real do seu negócio eu faço com você.</p>
+      <div class="nav"><a class="btn wa" id="mSend" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+        Falar comigo no WhatsApp</a></div>
+      <p class="s" style="text-align:center;margin:12px 0 0;font-size:13px">A sua conta vai pronta na mensagem. Eu respondo direto.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  // Troque aqui o número (DDI + DDD + número, só dígitos).
+  const WHATSAPP = '5549988046856';
+  const CPL = 9;
+  const $ = id => document.getElementById(id);
+  const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+
+  const prog = $('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  }, {passive: true});
+
+  // Palavra que troca no título
+  const words = ['indicação', 'seguidor', 'post viral', 'boca a boca'];
+  const rot = $('rot');
+  let wi = 0, ci = words[0].length, del = true;
+  const tick = () => {
+    const w = words[wi];
+    if (del) { ci--; if (ci === 0) { del = false; wi = (wi + 1) % words.length; } }
+    else { ci++; if (ci === words[wi].length) { del = true; rot.textContent = words[wi]; return setTimeout(tick, 2200); } }
+    rot.textContent = (del ? w : words[wi]).slice(0, ci) || ' ';
+    setTimeout(tick, del ? 45 : 80);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(tick, 2400);
+
+  // Conversa do WhatsApp aparecendo em sequência
+  const msgs = [...document.querySelectorAll('.wa-body .m')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) msgs.forEach(m => m.classList.add('show'));
+  else msgs.forEach((m, i) => setTimeout(() => {
+    m.classList.add('show');
+    $('waStatus').textContent = m.classList.contains('in') && i < msgs.length - 1 ? 'gravando áudio…' : 'online';
+    if (m.classList.contains('typing')) $('waStatus').textContent = 'digitando…';
+  }, 500 + i * 1100));
+
+  // Aparecer ao rolar + contadores
+  const countUp = el => {
+    const to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
+    const step = now => { const p = Math.min((now - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(e * to).toLocaleString('pt-BR') + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('.count').forEach(countUp);
+    io.unobserve(e.target);
+  }), {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Barra fixa aparece quando o botão do topo sai da tela
+  const bar = document.querySelector('.bar'), heroBtn = document.querySelector('.hero .btn');
+  new IntersectionObserver(es => bar.classList.toggle('show', !es[0].isIntersecting)).observe(heroBtn);
+
+  // Pop-up
+  const modal = $('modal');
+  let step = 1, lastFocus = null;
+  const show = n => {
+    step = n;
+    modal.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === n));
+    modal.querySelectorAll('.prog i').forEach((p, i) => p.classList.toggle('on', i < n));
+    const f = modal.querySelector('.step.on .in'); if (f) setTimeout(() => f.focus(), 30);
+  };
+  const open = () => { lastFocus = document.activeElement; modal.classList.add('on'); document.body.style.overflow = 'hidden'; show(1); };
+  const close = () => { modal.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  document.querySelectorAll('.js-open').forEach(b => b.addEventListener('click', open));
+  modal.querySelector('.x').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  const num = v => +String(v).replace(/\D/g, '');
+  const err = (n, m) => { modal.querySelector('[data-e="' + n + '"]').textContent = m; return !m; };
+  const valid = n => {
+    if (n === 1) return err(1, !$('mName').value.trim() ? 'Me diz seu nome.' : !$('mServ').value.trim() ? 'Me diz o que você vende.' : '');
+    if (n === 2) return err(2, num($('mTicket').value) < 50 ? 'Coloca um valor médio, mesmo que aproximado.' : '');
+    if (n === 3) return err(3, num($('mClients').value) < 1 ? 'Quantos clientes novos por mês?' : '');
+    return true;
+  };
+  const result = () => {
+    const name = $('mName').value.trim(), serv = $('mServ').value.trim();
+    const tk = num($('mTicket').value), cl = num($('mClients').value);
+    const conv = Math.ceil(cl / 0.10), inv = conv * CPL;
+    $('mHi').textContent = name.split(' ')[0] + ', essa é a sua conta';
+    const rev = cl * tk, inv2 = conv * 6, r2 = rev / inv2;
+    $('mConv').textContent = conv.toLocaleString('pt-BR');
+    $('mInv').textContent = brl(inv);
+    $('mDay').textContent = '(' + brl(inv / 30) + '/dia)';
+    $('mCpa').textContent = brl(inv / cl);
+    $('mRev').textContent = brl(rev);
+    $('oCpa').textContent = brl(inv2 / cl);
+    $('oInv').textContent = brl(inv2) + ' por mês';
+    $('oRatio').textContent = 'R$ ' + r2.toLocaleString('pt-BR', {maximumFractionDigits: 0});
+    $('mSend').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(
+      'Oi, Jesse! Sou ' + name + '. Vendo ' + serv + ', ticket médio de ' + brl(tk) + ', e quero ' + cl +
+      ' clientes novos por mês. Fiz a simulação na sua página e quero saber quanto isso custaria de verdade no meu negócio.');
+  };
+  const next = () => { if (!valid(step)) return; if (step === 3) result(); if (step < 4) show(step + 1); };
+  modal.querySelectorAll('.js-next').forEach(b => b.addEventListener('click', next));
+  modal.querySelectorAll('.js-back').forEach(b => b.addEventListener('click', () => show(step - 1)));
+  modal.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Enter' && e.target.classList.contains('in')) { e.preventDefault(); next(); }
+  });
+  modal.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    $(g.dataset.for).value = b.dataset.v;
+  }));
+}
+</script>
+</body>
+</html>
